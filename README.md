@@ -39,11 +39,9 @@ Implicit-3D VLA methods differ along three axes:
   - **(B) Auxiliary reconstruction / prediction** — a light head reconstructs/predicts depth, point cloud, 3D Gaussians, or future 3D tracks. *Head discarded at inference.*
 - **Granularity of supervision**
   - **whole-scene** (uniform over all visual tokens) — Spatial Forcing, ROCKET, GLaD …
-  - **object-level / attention-selective** (focus on the task-relevant object) — ReconVLA, SG-VLA, **AutoFocus-3D** …
+  - **object-level / attention-selective** (focus on the task-relevant object) — ReconVLA, FocusVLA, AffordanceVLA …
 
 > 🔑 **The defining contract:** 3D is *privileged* — available at train time, **withheld at inference**. The deployed policy is RGB-only with zero extra compute.
-
-⭐ = our work.
 
 ---
 
@@ -94,12 +92,10 @@ A lightweight head **reconstructs or predicts** depth / point cloud / 3D Gaussia
 
 ## C. Object-Level / Attention / Saliency / Affordance Grounding
 
-Methods that **focus the 3D / spatial supervision on the task-relevant object** (rather than uniformly over the whole scene) — via attention, saliency, masks, or affordance. **This is where our work lives.**
+Methods that **focus the 3D / spatial supervision on the task-relevant object** (rather than uniformly over the whole scene) — via attention, saliency, masks, or affordance.
 
 | Paper | Venue | Year | TL;DR | Links |
 |-------|-------|------|-------|-------|
-| ⭐ **AutoFocus-3D** *(ours)* | in submission | 2026 | **Attention/saliency-guided, object-level 3D point-cloud reconstruction** as a train-time auxiliary task — reconstructs only the *target object* (vs SF's whole-scene alignment); RGB-only, discarded at inference. | *(coming soon)* |
-| ⭐ **AutoFocus-IL** *(ours)* | ICRA | 2026 | VLM auto-generates temporal **saliency maps over key objects** to regularize behavior-cloning attention; no human gaze / annotation. (Our 2D pipeline that AutoFocus-3D extends to 3D.) | [[Paper]](https://arxiv.org/abs/2511.18617) [[Code]](https://github.com/autofocus-il/autofocus-il) [[Project]](https://autofocus-il.github.io/) |
 | **ReconVLA** | arXiv | 2025 | Implicit grounding: a diffusion transformer reconstructs the **gaze region** of the target object to steer VLA attention; decoder discarded at inference. | [[Paper]](https://arxiv.org/abs/2508.10333) [[Code]](https://github.com/OpenHelix-Team/ReconVLA) |
 | **FocusVLA** | arXiv | 2026 | **Focus Attention** (cross-attention patch pruning + channel gating) keeps only task-relevant visual tokens; 0.5B LIBERO SOTA, 5× faster. | [[Paper]](https://arxiv.org/abs/2603.28740) |
 | **AVA-VLA** | CVPR | 2026 | Active Visual Attention soft-weights task-relevant visual tokens via a recurrent belief state over history; SOTA on LIBERO & CALVIN. | [[Paper]](https://arxiv.org/abs/2511.18960) [[Code]](https://github.com/LiAuto-DSR/AVA-VLA) |
@@ -165,16 +161,7 @@ Feed-forward geometry models that **supply the 3D signal** for the methods above
 
 ## Citation
 
-If this list helps your research, please consider starring ⭐ the repo and citing our work:
-
-```bibtex
-@inproceedings{gong2026autofocusil,
-  title     = {AutoFocus-IL: VLM-based Saliency Maps for Data-Efficient Visual Imitation Learning without Extra Human Annotations},
-  author    = {Gong, Litian and Bahrani, Fatemeh and Zhou, Yutai and Banayeeanzade, Amin and Li, Jiachen and Biyik, Erdem},
-  booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
-  year      = {2026}
-}
-```
+If this list helps your research, please consider starring 🌟 the repo. When you build on a method here, cite its original paper (linked in each row).
 
 ---
 
