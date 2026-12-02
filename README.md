@@ -179,6 +179,7 @@ Guidelines: (1) the method must be **RGB-only at inference** to go in sections A
 
 ## Related Awesome Lists
 
+- [Awesome Embodied AI](https://github.com/fendouai/awesome-embodied-ai) — bilingual background guide to robotics software, models, datasets, benchmarks and hardware resources
 - [Awesome-VLA-Robotics](https://github.com/Jiaaqiliu/Awesome-VLA-Robotics) — broad VLA-in-robotics list
 - [Awesome-Memory-for-Robotics](https://github.com/Everloom-129/Awesome-Memory-for-Robotics) — memory for robotics (format inspiration for this list)
 - [Awesome-Spatial-Intelligence-in-VLM](https://github.com/mll-lab-nu/Awesome-Spatial-Intelligence-in-VLM) — spatial reasoning in VLMs (perception side)
